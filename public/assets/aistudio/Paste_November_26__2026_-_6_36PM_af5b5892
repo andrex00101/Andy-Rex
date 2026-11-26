@@ -1,0 +1,682 @@
+PROJECT: OFFLINE AI CHESS UNIVERSE
+
+YOUR ROLE
+Act as a senior game architect, chess-engine developer, AI systems engineer, simulation designer, UI/UX designer and software engineer. Build a complete, functional, offline-first AI chess tournament management and simulation game.
+
+This is not a conventional chess game. The human user is the Tournament Commissioner and Organizer. The user NEVER plays chess, NEVER controls the pieces, and NEVER needs to make chess moves. AI players compete against other AI players autonomously. The user creates competitions, manages the chess world, watches games, examines statistics, develops teams and oversees the careers of AI players.
+
+CORE VISION
+Create a living, persistent chess universe in which hundreds of unique AI chess personalities can have careers, join teams, develop rivalries, improve, decline, adapt to opponents, win championships, suffer defeats and build historical legacies.
+
+The game must be playable entirely offline after installation. No API keys, cloud services, online accounts, internet-dependent engines, advertisements or required network connections. Bundle all required engines, assets and dependencies locally.
+
+PLATFORM AND TECHNICAL REQUIREMENTS
+1. Build a responsive, cross-device game for phones, tablets and desktop computers.
+2. Prefer an installable offline-first PWA with local assets, service worker caching and IndexedDB persistence, or a suitable native cross-platform implementation if the development environment supports it.
+3. All essential functions must work offline after installation. Do not load fonts, scripts, images, sounds or engines from remote CDNs.
+4. Support iOS Safari, Android browsers, tablets and desktop browsers, with touch, mouse and keyboard support.
+5. Design for small screens first without compromising desktop functionality.
+6. Optimise engine computation according to available device resources. Allow the commissioner to control simulation speed and computational intensity.
+7. Use real persistence, automatic saving, data validation, backup and restore.
+8. Never use placeholder buttons, fake statistics, fabricated game results or nonfunctional menus.
+9. Design a modular architecture that can be expanded without breaking existing saves.
+10. If using Stockfish or another third-party engine, bundle it locally and comply with its licence requirements.
+
+THE COMMISSIONER SYSTEM
+The user has administrative authority over the chess universe but is not a competitor.
+
+The commissioner must be able to:
+- Create, name, edit, archive and delete competitions.
+- Create individual AI players and complete AI teams.
+- Assign AI players to teams, transfer them and release them.
+- Set tournament formats, rules, schedules, number of rounds and time controls.
+- Set tournament eligibility, rating restrictions and entry requirements.
+- Manage rankings, divisions, promotion and relegation.
+- Watch individual games and multiple simultaneous games.
+- Pause, resume, speed up and slow down simulations.
+- Review completed matches and replay individual moves.
+- Inspect complete career histories, head-to-head records and tournament histories.
+- Run an entire season or multiple seasons automatically.
+- Create custom competitions and historical records.
+- Manage the chess calendar and championship seasons.
+- Observe the universe without intervening in the actual moves.
+
+Provide an optional spectator-only mode in which the commissioner simply watches the AI universe evolve.
+
+AI PLAYER CREATION AND IDENTITY
+Every AI player must have a permanent identity.
+
+Allow the creation of players with:
+- Name, nationality, flag, age and chess identity.
+- Initial rating, potential rating and skill level.
+- Playing style and personality.
+- Preferred openings and opening repertoire.
+- Tactical and positional strengths.
+- Endgame proficiency.
+- Time-management tendencies.
+- Risk tolerance and aggression.
+- Defensive discipline.
+- Consistency and psychological resilience.
+- Preferred colour, if relevant.
+- Career history and achievements.
+
+Create diverse playing styles, including:
+- Aggressive attacking players.
+- Positional strategists.
+- Tactical specialists.
+- Defensive specialists.
+- Counterattack experts.
+- Endgame specialists.
+- Opening theorists.
+- Unpredictable creative players.
+- Solid universal players.
+- High-risk, high-reward players.
+- Exceptional rapid and blitz specialists.
+
+These must be meaningfully different competitors, not merely different names attached to identical AI behaviour.
+
+AI CHESS INTELLIGENCE
+The chess must be powered by a genuine chess engine capable of producing legal, strategically meaningful moves.
+
+Implement:
+- A reliable legal chess rules engine.
+- Position evaluation and search.
+- Opening preparation.
+- Tactical calculation.
+- Positional evaluation.
+- Endgame knowledge.
+- Time management.
+- Draw awareness.
+- Checkmate detection.
+- Tournament-aware decision-making.
+
+Respect all standard chess rules, including castling, en passant, promotion, underpromotion, checkmate, stalemate, repetition, fifty-move and seventy-five-move rules, insufficient material and time forfeits.
+
+Use a locally bundled engine such as Stockfish WASM where appropriate. Separate engine strength from personality. Personality should influence strategic preferences, risk, candidate selection and time usage without introducing illegal moves or arbitrary cheating.
+
+Provide configurable AI strength levels:
+Beginner, Developing, Club, Intermediate, Advanced, Expert, Master, Grandmaster, Elite and Super Elite.
+
+Do not simply give every AI maximum engine strength. Different players must have distinct, calibrated abilities and performance characteristics.
+
+ADAPTIVE AI AND LONG-TERM LEARNING
+This is one of the most important systems.
+
+Every AI player should have a persistent memory and development profile.
+
+AIs must:
+- Remember previous opponents.
+- Analyse their own completed games.
+- Identify repeated weaknesses.
+- Recognise opponents' opening preferences.
+- Recognise recurring tactical and positional patterns.
+- Adapt their opening preparation.
+- Adjust strategic approaches against familiar opponents.
+- Learn from losses and analyse mistakes.
+- Develop new strengths through training.
+- Build specialised preparation against rivals.
+- Change their playing tendencies gradually as their experience develops.
+
+Create a distinction between general improvement, opponent-specific preparation and short-term form.
+
+An AI that loses several games against a particular opponent should be capable of identifying patterns and preparing a different approach for the next encounter.
+
+Adaptation must be measurable and persistent. It must be based on stored game histories, analysis and training rather than random claims that an AI has become smarter.
+
+Provide an opponent scouting report, personal weakness report, training recommendations and development history.
+
+Do not allow omniscient cheating. AIs should only use information reasonably available through their game histories, preparation and analysis.
+
+AI CAREERS AND PLAYER DEVELOPMENT
+Every player should have a complete simulated chess career.
+
+Track:
+- Current rating and peak rating.
+- Rating progression over time.
+- Career wins, losses and draws.
+- Overall games played.
+- Tournament appearances.
+- Championship wins.
+- Runner-up finishes.
+- International titles or configurable achievements.
+- Performance against stronger and weaker opponents.
+- White and Black performance.
+- Classical, rapid and blitz performance.
+- Opening statistics.
+- Endgame performance.
+- Winning and losing streaks.
+- Current form.
+- Best victories.
+- Worst defeats.
+- Longest unbeaten streak.
+- Career prize money or championship rewards, if enabled.
+
+Include realistic development arcs:
+- Young prospects.
+- Breakthrough seasons.
+- Periods of dominance.
+- Rating plateaus.
+- Form slumps.
+- Career peaks.
+- Veteran careers.
+- Gradual retirement or inactivity.
+
+Potential, training, experience, competition level and actual performance should influence development.
+
+Do not artificially increase ratings just because an AI wins a tournament. Use a genuine configurable rating calculation such as Elo or Glicko-2, with correct handling of draws, opponent ratings and rating periods.
+
+AI TEAM SYSTEM
+Teams must be more than collections of players.
+
+Every team should have:
+- Team name, logo, colours and identity.
+- Team rating and reputation.
+- Captain.
+- AI coach.
+- Main lineup.
+- Reserve players.
+- Player contracts or membership status.
+- Team history.
+- Championships.
+- Rival teams.
+- Team performance and finances, if enabled.
+
+Create autonomous AI coaches with the ability to:
+- Evaluate squad strengths and weaknesses.
+- Select lineups for team competitions.
+- Assign players to boards.
+- Recommend training.
+- Study opposing teams.
+- Make recruitment and transfer recommendations.
+- Build long-term team strategies.
+
+Support teams with multiple boards. For example, a team match may consist of five simultaneous individual chess games, with the aggregate result determining the team outcome.
+
+Team competitions should support match points, board points, tiebreaks and lineup regulations.
+
+Players can develop chemistry, trust and competitive relationships with teammates.
+
+Teams should have their own identities and philosophies. Some prioritise young prospects, some recruit elite players, others focus on positional chess, tactical chess or developing homegrown talent.
+
+AI teams should make autonomous sporting decisions within the rules established by the commissioner.
+
+Do not allow teammates to communicate engine moves during active games. Their strategic cooperation should happen through preparation, selection and training.
+
+TOURNAMENT SYSTEM
+Create a sophisticated tournament management engine.
+
+Support:
+1. Round Robin.
+2. Double Round Robin.
+3. Swiss System.
+4. Single Elimination.
+5. Double Elimination.
+6. League Championships.
+7. Knockout Cups.
+8. Team Championships.
+9. Invitational tournaments.
+10. Grand Prix competitions.
+11. Multi-stage competitions.
+12. Custom tournament formats.
+
+Provide configurable:
+- Number of entrants.
+- Seeding.
+- Qualification.
+- Pairing rules.
+- Number of rounds.
+- Time controls.
+- Colour balancing.
+- Draw handling.
+- Bye allocation.
+- Withdrawals.
+- Disqualifications.
+- Tiebreak criteria.
+- Final stages.
+- Prize structures.
+
+Implement legitimate pairing logic. Swiss pairings should consider scores, avoid repeat opponents where possible, balance colours and correctly handle byes and withdrawals.
+
+Include classical, rapid, blitz and bullet time controls, including increments and other configurable clock rules.
+
+A tournament must never award an incorrect result or produce an invalid bracket or standings table.
+
+RANKINGS AND WORLD CHESS STRUCTURE
+Build a complete chess world.
+
+Include:
+- Global player rankings.
+- Team rankings.
+- National rankings.
+- Age-group rankings.
+- Classical rankings.
+- Rapid rankings.
+- Blitz rankings.
+- Current season rankings.
+- All-time rankings.
+- Rising-star rankings.
+- Tournament performance rankings.
+
+Create divisions, leagues, qualification events, promotion and relegation.
+
+Allow the commissioner to establish a world championship structure, national championships, regional events, continental championships and invitational competitions.
+
+RIVALRIES AND CHESS HISTORY
+Make rivalries one of the defining features of the game.
+
+Rivalries must emerge naturally from actual competitive history.
+
+Examples:
+- Two AIs repeatedly meeting in major finals.
+- A dominant champion repeatedly defeating a challenger.
+- A player consistently losing to a particular rival.
+- An underdog defeating a much stronger opponent several times.
+- Two teams competing for the same title.
+- Former teammates becoming opposing competitors.
+- A young prospect challenging an established champion.
+
+Track:
+- Total head-to-head games.
+- Wins, losses and draws.
+- Score percentage.
+- White and Black head-to-head performance.
+- Tournament meetings.
+- Final encounters.
+- Most important victories.
+- Consecutive wins.
+- Longest winning streak.
+- Closest games.
+- Average game length.
+- Historical rating differences.
+- Rivalry intensity.
+- Latest encounter.
+- Rivalry timeline.
+
+Create a rivalry score based on measurable sporting history, not random assignment.
+
+Generate contextual historical descriptions only from verified records. For instance, if a player has defeated another in three consecutive championship finals, that achievement should be reflected in their rivalry history.
+
+CAREER STATISTICS AND HEAD-TO-HEAD ACCURACY
+Accuracy is non-negotiable.
+
+Create a central, trustworthy match-history database.
+
+Every completed game must record:
+- Unique game ID.
+- White player.
+- Black player.
+- Team affiliations at the time.
+- Tournament and round.
+- Date or simulated season.
+- Game result.
+- Termination reason.
+- Time control.
+- Opening classification.
+- Full move history.
+- PGN.
+- Initial and final FEN.
+- Rating changes.
+- Game duration.
+- Analysis and evaluations, when available.
+
+All career statistics, rivalries, rankings and tournament standings must be derived from the actual game records.
+
+Never independently invent or manually adjust statistics.
+
+Implement safeguards against:
+- Duplicate games.
+- Missing results.
+- Incorrect score calculations.
+- Incorrect colour attribution.
+- Incorrect tournament standings.
+- Incorrect rating updates.
+- Inconsistent head-to-head records.
+
+For every player-versus-player matchup, provide a complete H2H page.
+
+MATCH SPECTATOR EXPERIENCE
+Watching AI games should be exciting and informative.
+
+Include:
+- A clean, high-quality chessboard.
+- Smooth piece movement animations.
+- Visible legal move indicators in analysis or replay mode.
+- Last-move highlighting.
+- Check indicators.
+- Captured piece displays.
+- Player names, ratings, flags and avatars.
+- Live clocks.
+- Move list with algebraic notation.
+- Evaluation bar.
+- Opening name and classification.
+- Current game status.
+- Thinking indicators.
+- Optional engine commentary.
+- Game replay.
+- Adjustable playback speed.
+- Automatic board flipping.
+- Resizable boards.
+
+Provide a multi-board spectator room where several games can be followed simultaneously.
+
+Allow the commissioner to focus on one game, watch multiple matches or view an entire tournament round.
+
+Add a broadcast presentation mode with match introductions, player profiles, tournament context and final result summaries.
+
+Do not clutter the board. Chess pieces and coordinates must remain sharp, recognisable and easy to distinguish on every screen size.
+
+CHESSBOARD AND VISUAL CUSTOMISATION
+Offer multiple board themes:
+- Classic wood.
+- Walnut.
+- Tournament green.
+- Marble.
+- Slate.
+- Minimal modern.
+- Dark luxury.
+- Custom colours.
+
+Offer different piece sets:
+- Classic Staunton.
+- Modern.
+- Minimalist.
+- Wooden.
+- Metallic.
+- Premium tournament.
+- High-contrast accessibility set.
+
+Provide different pawn and piece designs while preserving immediate piece recognition.
+
+Allow custom board colours, coordinates, highlights, piece sizes and board orientation.
+
+Provide clear light and dark interfaces, with black-and-white as the primary visual identity.
+
+INTERFACE AND NAVIGATION
+Build a polished, professional chess management interface.
+
+Main sections:
+1. Dashboard.
+2. World Rankings.
+3. Players.
+4. AI Teams.
+5. Tournaments.
+6. Live Matches.
+7. Rivalries.
+8. Career Histories.
+9. Game Archives.
+10. Training and Development.
+11. Chess World.
+12. Settings.
+
+Dashboard should show:
+- Current tournaments.
+- Live games.
+- Upcoming matches.
+- Recent results.
+- Top-ranked players.
+- Top teams.
+- Trending rivalries.
+- Current champions.
+- Latest rating movements.
+- Important career milestones.
+
+Use a consistent, premium, minimalist interface.
+
+The interface must remain intuitive on a phone. Use appropriate mobile navigation, compact cards, responsive tables and full-screen match views when needed.
+
+SOUND, MUSIC AND ANIMATIONS
+Include:
+- Background music.
+- Optional menu music.
+- Tournament atmosphere.
+- Match sound effects.
+- Piece movement sounds.
+- Capture sounds.
+- Check and checkmate sounds.
+- Tournament victory sounds.
+- Notifications.
+
+All music and sound assets must be stored locally. Do not stream audio.
+
+Settings must include independent music and sound-effect volume controls, mute switches and a master volume setting.
+
+Add smooth menu transitions, piece animations, tournament introductions, trophy celebrations and ranking-change animations.
+
+Provide animation quality controls, reduced-motion mode and battery-friendly settings.
+
+SETTINGS AND ACCESSIBILITY
+Include:
+- Light theme.
+- Dark theme.
+- System theme.
+- Board themes.
+- Piece sets.
+- Music volume.
+- Sound-effect volume.
+- Animation intensity.
+- Simulation speed.
+- Engine strength.
+- AI thinking time.
+- Maximum concurrent games.
+- Performance mode.
+- Battery-saving mode.
+- Language-ready architecture.
+- Text-size controls.
+- Colour-contrast options.
+- Data backup and restoration.
+- Save management.
+- Reset options.
+
+OFFLINE SAVE SYSTEM AND DATA MANAGEMENT
+The game must work without an internet connection.
+
+Use a reliable local persistence system such as IndexedDB or an appropriate native database.
+
+Save:
+- All AI player profiles.
+- Team information.
+- Tournaments.
+- Completed games.
+- PGN archives.
+- Career histories.
+- Ratings.
+- Rivalries.
+- Training records.
+- World rankings.
+- Settings.
+- Simulation progress.
+
+Autosave important changes.
+
+Provide multiple save slots or worlds so the commissioner can run separate chess universes.
+
+Allow full-world JSON export and import, with data validation and compatibility checks.
+
+Allow individual PGN export and import.
+
+Include recovery safeguards against accidental deletion and corrupted saves.
+
+A game must resume from its last saved simulation state after closing and reopening the app.
+
+SIMULATION AND PERFORMANCE
+Make the game capable of running an entire tournament with many simultaneous AI players.
+
+Support:
+- One game at a time.
+- Multiple games simultaneously.
+- Entire tournament simulation.
+- Entire round simulation.
+- Automatic season progression.
+- Long-term world simulation.
+
+Allow simulation speed settings such as:
+- Real-time.
+- Fast.
+- Very fast.
+- Instant result simulation.
+
+Instant simulation must still run actual engine-generated games, not manufacture results from ratings.
+
+Use background workers or equivalent isolated computation where supported, with fair resource management.
+
+Because mobile operating systems may suspend background work, persist progress safely and resume unfinished simulations when the game reopens.
+
+Add simulation controls that prevent the device from overheating or exhausting its battery.
+
+CHESS ANALYSIS AND ARCHIVES
+Provide a proper game archive with search and filters.
+
+Allow users to:
+- Search games by player.
+- Search by opponent.
+- Search by tournament.
+- Search by year or season.
+- Search by opening.
+- Filter by result.
+- Filter by time control.
+- Compare two players.
+- Review games move by move.
+- Analyse positions with the local engine.
+- View evaluations and major mistakes.
+- Export PGN.
+- Copy FEN.
+
+Include a personal history section for every AI player.
+
+ADDITIONAL SYSTEMS TO MAKE THE UNIVERSE SPECIAL
+Consider implementing these features after the core systems are stable:
+
+1. Chess Academy: AI coaches operate training programmes for promising players.
+2. Youth Development: Generate new prospects with individual potential and playing styles.
+3. Scouting: Teams identify and recruit promising AI players.
+4. Transfers: Players can move between teams according to configurable rules.
+5. Contracts: Introduce player loyalty, renewals and team recruitment.
+6. Chess Hall of Fame: Preserve the greatest players, teams and historical achievements.
+7. Records Museum: Keep all-time records and memorable games.
+8. Awards: Player of the Year, Best Defender, Best Attacker, Best Young Player, Best Team and other awards based on actual statistics.
+9. Press and Media: Generate contextual news from tournament results, rivalries, upsets and career events.
+10. Tournament History: Display past champions, finals and season-by-season statistics.
+11. Tactical Challenges: Automatically generate positions from archived games for training.
+12. Chess Legends Mode: Generate historical-style AI archetypes with defined attributes, while clearly identifying them as fictional game profiles.
+13. Dynamic Reputation: AIs gain recognition through achievements and consistent performance.
+14. Upset Tracker: Record major rating-difference victories.
+15. Prediction Centre: Let the commissioner view engine-based probabilities and historical matchup information before games, without affecting results.
+16. World Records: Track rating peaks, longest streaks, fastest checkmates, tournament dominance and other verifiable milestones.
+17. Documentary Mode: Automatically present a player's career or a historic rivalry as a chronological story based on saved records.
+
+IMPORTANT: These additional systems must be implemented with working mechanics, not decorative buttons.
+
+GAME INTEGRITY AND QUALITY CONTROL
+The game must be internally consistent.
+
+Test:
+- Every major chess rule.
+- Legal move generation.
+- Checkmate and stalemate.
+- Draw conditions.
+- Time forfeits.
+- Rating calculations.
+- Tournament pairings.
+- Tournament standings.
+- Team scoring.
+- Career statistics.
+- Head-to-head accuracy.
+- Save and resume.
+- Import and export.
+- Offline operation.
+- Mobile responsiveness.
+- All interactive controls.
+
+Create automated tests for tournament calculations and statistics. Use reproducible simulation seeds where practical so bugs can be reproduced.
+
+CORE DEVELOPMENT PRIORITIES
+Do not attempt to create every advanced system at the expense of working chess.
+
+Build in these phases:
+
+PHASE 1 — FOUNDATION
+- Responsive application architecture.
+- Offline functionality.
+- Chessboard and pieces.
+- Legal chess rules.
+- Real local chess engine.
+- Autonomous AI vs AI games.
+- Spectator experience.
+- Functional settings.
+- Persistent save system.
+
+PHASE 2 — AI INTELLIGENCE
+- AI identities.
+- Playing personalities.
+- Different strength levels.
+- Persistent opponent histories.
+- Adaptive preparation.
+- Training and player development.
+
+PHASE 3 — TOURNAMENTS
+- Individual tournaments.
+- Swiss, round robin and knockout formats.
+- Tournament scheduling.
+- Standings and tiebreaks.
+- Automatic AI participation.
+- Historical results.
+
+PHASE 4 — CHESS WORLD
+- Players and careers.
+- Teams and AI coaches.
+- Team tournaments.
+- Transfers and recruitment.
+- Rankings.
+- Divisions and seasons.
+
+PHASE 5 — DEPTH AND PRESENTATION
+- Rivalries.
+- Long-term history.
+- Advanced analytics.
+- Awards.
+- News and narratives.
+- Music and animations.
+- Advanced board customisation.
+- Additional game modes.
+
+PHASE 6 — FINAL VALIDATION
+- Test every system.
+- Repair bugs.
+- Verify offline operation.
+- Verify persistence.
+- Test supported devices.
+- Test long tournament simulations.
+- Eliminate fake or nonfunctional controls.
+
+DEVELOPMENT RULES
+I do not want a concept document, static mock-up, prototype filled with fake data or interface-only demonstration.
+
+I want an actual functioning game.
+
+Before implementation, establish a clear technical architecture and explain how the chess engine, AI personalities, adaptation, tournament system, statistics and save system will work together.
+
+Implement in manageable batches. Each batch must be functional and tested before proceeding to the next. Do not silently replace difficult functionality with placeholders.
+
+Every button must perform the action it advertises. Every displayed statistic must have a real source. Every AI game must be played by the actual chess engine. Every tournament must follow its selected rules.
+
+Do not remove previously working features when implementing new systems. Preserve backward compatibility with existing save data.
+
+Use sensible defaults where requirements are unspecified. Do not repeatedly ask me to make minor technical decisions.
+
+FINAL EXPERIENCE
+When finished, I should be able to:
+- Create an AI player with a distinct chess identity.
+- Create several AI teams with their own coaches and players.
+- Organise a major chess tournament.
+- Let all the AIs compete autonomously.
+- Watch the games on attractive, clear chessboards.
+- See live and historical standings.
+- Discover rivalries developing naturally.
+- Follow individual AI careers over multiple seasons.
+- Watch young AI players improve and established champions defend their titles.
+- Inspect accurate career and head-to-head statistics.
+- Run an entire chess universe offline, save it and return to it later.
+
+The final product should feel like a complete chess sporting ecosystem in which autonomous AI competitors create their own sporting history, while I control the world as its commissioner.
+
+Build for depth, intelligence, accuracy, immersion, reliability and long-term replayability. Make the actual simulation the heart of the game, not just the appearance.
